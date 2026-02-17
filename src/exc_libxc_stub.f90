@@ -1,6 +1,6 @@
 !
 ! Copyright (c) 1989-2019 by D. R. Hamann, Mat-Sim Research LLC and Rutgers
-! University, and M. Verstratte, University of Liege
+! University, and M. Verstraete, University of Liege
 !
 ! 
 ! This program is free software: you can redistribute it and/or modify

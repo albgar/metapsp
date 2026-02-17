@@ -203,7 +203,7 @@
 &      '      ',trim(psfile)
  write(6,'(a/a)') '#','#   n    l    f        energy (Ha)'
  do ii=1,nc+nv
-   write(6,'(2i5,f8.2)') na(ii),la(ii),fa(ii)
+   write(6,'(2i5,f8.2,f20.10)') na(ii),la(ii),fa(ii),ea(ii)
  end do
 
  write(6,'(a/a/a)') '#','# PSEUDOPOTENTIAL AND OPTIMIZATION','# lmax'
@@ -301,10 +301,47 @@
    write(6,'(t8,a)') &
 &        'with_metagga_info="T"'
    
+   if(iexc==3 .or. iexc==-001009) then
+     write(6,'(t8,a)') &
+&        'functional="PZ"'
+
+   else if(iexc==4 .or. iexc==-101130) then
+     write(6,'(t8,a)') &
+&        'functional="PBE"'
+
+   else if(iexc==5) then ! TODO : add libxc code for R2SCAN01
      write(6,'(t8,a)') &
 &        'functional="R2SCAN01"'
-!&        'functional="645642"'
 
+   else if(iexc==-109134) then
+     write(6,'(t8,a)') &
+&        'functional="PW91"'
+
+   else if(iexc==-116133) then
+     write(6,'(t8,a)') &
+&        'functional="PBESOL"'
+
+   else if(iexc==-102130) then
+     write(6,'(t8,a)') &
+&        'functional="REVPBE"'
+
+   else if(iexc==-106132) then
+     write(6,'(t8,a)') &
+&        'functional="BP"'
+
+   else if(iexc==-106131) then
+     write(6,'(t8,a)') &
+&        'functional="BLYP"'
+
+   else if(iexc==-118130) then
+     write(6,'(t8,a)') &
+&        'functional="WC"'
+
+   else
+     write(6,'(t8,a)') &
+&        'upfout: ERROR iexc = ',iexc,' is presently unsupported for UPF output'
+     stop
+   end if
 
    write(6,'(t8,a,f8.2,a)') &
 &        'z_valence="',zion,'"'
@@ -360,15 +397,15 @@
 
  write(6,'(8f10.4)') (rl(ii),ii=1,nrl)
 
- write(6,'(t4a)') &
+ write(6,'(t4,a)') &
 &      '</PP_R>'
 
- write(6,'(t4a,i4,a)') &
+ write(6,'(t4,a,i4,a)') &
 &      '<PP_RAB type="real"  size="',nrl,'" columns="8">'
 
  write(6,'(8f10.4)') (drl,ii=1,nrl)
 
- write(6,'(t4a)') &
+ write(6,'(t4,a)') &
 &      '</PP_RAB>'
 
    write(6,'(t2,a)') &
@@ -493,7 +530,9 @@
  write(6,'(t2,a,i4,a)') &
 &      '<PP_TAUMOD type="real"  size="',nrl,'" columns="4">'
 
- write(6,'(1p,4e20.10)') (taumodl(ii)/(4.0d0*pi),ii=1,nrl)
+! NB: output Ry units for UPF
+! NB2; do not use a 1/4pi factor from output, to mirror what is done for the psp8 output format and for the UPF NLCC density as well
+ write(6,'(1p,4e20.10)') (2*taumodl(ii),ii=1,nrl)
 
  write(6,'(t2,a)') &
 &      '</PP_TAUMOD>'
@@ -501,7 +540,8 @@
  write(6,'(t2,a,i4,a)') &
 &      '<PP_TAUATOM type="real"  size="',nrl,'" columns="4">'
 
- write(6,'(1p,4e20.10)') (taupsl(ii)/(4.0d0*pi),ii=1,nrl)
+! NB: output Ry units for UPF
+ write(6,'(1p,4e20.10)') (2*taupsl(ii),ii=1,nrl)
 
  write(6,'(t2,a)') &
 &      '</PP_TAUATOM>'
