@@ -29,21 +29,23 @@ OBJS_M =	oncvpsp_m.o
 
 OBJS_MX =	oncvpsp_mx.o 
 
-OBJS_PSML = 	m_psmlout_m.o m_getopts.o m_uuid.o
+OBJS_PSML = 	m_getopts.o m_uuid.o m_psmlout_m.o
 
 
-OBJS_OPSPM =	$(OBJS_PSML) $(OBJS_ALL) $(OBJS_ALLM) $(OBJS_M)
+OBJS_OPSPM =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_PSML) $(OBJS_M)
 
-OBJS_OPSPMX =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_MX)
+OBJS_OPSPMX =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_PSML) $(OBJS_MX)
+
+all: oncvpspm oncvpspmx
 
 oncvpspm:	$(OBJS_OPSPM)
-		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(LIBS)
+		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(LIBS) -L$(XMLF90_ROOT)/lib -lxmlf90
 
 oncvpspmx:	$(OBJS_OPSPMX)
-		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(LIBS)
+		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(LIBS) -L$(XMLF90_ROOT)/lib -lxmlf90
 
 
-m_psmlout_m.o: m_uuid.o m_getopts.o
+#m_psmlout_m.o: m_uuid.o m_getopts.o
 
 #
 # This file might need to be compiled without optimization
@@ -54,13 +56,13 @@ exc_off_pbe.o: FFLAGS=$(FFLAGS_NOCHECKS)
 
 .F90.o:
 	$(FCCPP) $(FCCPPFLAGS) $*.F90  > $*_cpp.f90
-	$(F90) $(FFLAGS) $(INC) -o $*.o -c $*_cpp.f90
+	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -o $*.o -c $*_cpp.f90
 
 .f90.o:
-	$(F90) $(FFLAGS) $(INC) -c $*.f90
+	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -c $*.f90
 
 .f.o:
-	$(F90) $(FFLAGS) $(INC) -c $*.f
+	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -c $*.f
 
 .c.o:
 	$(CC) $(CFLAGS) $(INC) -c $*.c
