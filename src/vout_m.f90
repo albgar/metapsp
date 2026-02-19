@@ -165,6 +165,7 @@
 
 
 ! smoothing cutoffs
+ nsm1 = 1
  do ii=1,mmax
 !  if(rr(ii) > 1.0d2*rr(1) .or. rr(ii) >5.0d-3) then
    if(rr(ii) > 1.0d1*rr(1) .or. rr(ii) >5.0d-4) then
@@ -173,6 +174,7 @@
    end if
  end do
 
+ nsm2 = 1
  do ii=1,mmax
    if(rr(ii) > 10.0d0*rr(nsm1)) then
      nsm2=ii
