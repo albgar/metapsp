@@ -148,7 +148,7 @@
  read(5,*,iostat=ios) atsym,zz,nc,nv,iexc,psfile
  call read_error(ios,inline)
 !DEFAULT SUBSTITUTONS FOR META-INCOMPATABLE DATA
- iexc=5
+! iexc=5
 
 !TEMPORARY
 !psfile='none'

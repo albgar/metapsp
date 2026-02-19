@@ -8,7 +8,7 @@
 include ../make.inc
 
 OBJS_ALLM =	globalmath_loc.o r2scanmod.o derivs.o \
-		exc_libxc_stub.o fcrossover.o fphsft_m.o gnu_script_m.o \
+		exc_libxc.o fcrossover.o fphsft_m.o gnu_script_m.o \
 		lschfb_m.o lschfs_m.o lschkb_m.o lschps_m.o \
 		lschvkbbe_m.o lschvkbb_m.o lschvkbs_m.o polysmooth.o \
                 gauss_smooth.o \
@@ -39,10 +39,10 @@ OBJS_OPSPMX =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_PSML) $(OBJS_MX)
 all: oncvpspm oncvpspmx
 
 oncvpspm:	$(OBJS_OPSPM)
-		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(LIBS) -L$(XMLF90_ROOT)/lib -lxmlf90
+		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(LIBS) 
 
 oncvpspmx:	$(OBJS_OPSPMX)
-		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(LIBS) -L$(XMLF90_ROOT)/lib -lxmlf90
+		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(LIBS) 
 
 
 #m_psmlout_m.o: m_uuid.o m_getopts.o
@@ -56,13 +56,13 @@ exc_off_pbe.o: FFLAGS=$(FFLAGS_NOCHECKS)
 
 .F90.o:
 	$(FCCPP) $(FCCPPFLAGS) $*.F90  > $*_cpp.f90
-	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -o $*.o -c $*_cpp.f90
+	$(F90) $(FFLAGS) $(INC) -o $*.o -c $*_cpp.f90
 
 .f90.o:
-	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -c $*.f90
+	$(F90) $(FFLAGS) $(INC) -c $*.f90
 
 .f.o:
-	$(F90) $(FFLAGS) $(INC) -I$(XMLF90_ROOT)/include -c $*.f
+	$(F90) $(FFLAGS) $(INC) -c $*.f
 
 .c.o:
 	$(CC) $(CFLAGS) $(INC) -c $*.c

@@ -163,7 +163,6 @@
 
    call excr2scan01_m(al,rho,tau,vxc,vtau,exca,rr,mmax)
 
-!if(.false.) then
 
 ! smoothing cutoffs
  do ii=1,mmax
@@ -193,10 +192,9 @@
 
    vxc(ii)=fcrossover(xcr)*vxc(ii) + (1.0d0-fcrossover(xcr))*vxcsm(ii)
   end do
-!end if !.false.
 
-!else if(iexc <0) then
-!  call exc_libxc_m(iexc,al,rho,tau,vxc,vtau,exca,rr,mmax)
+ else if(iexc < 0) then
+   call exc_libxc_m(iexc,al,rho,tau,vxc,vtau,exca,rr,mmax)
  else
    write(6,'(/a,i7)') 'ERROR vout_m: bad input iexc =',iexc
    stop
