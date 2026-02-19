@@ -44,43 +44,37 @@
  integer, parameter :: dp=kind(1.0d0)
 
 !
- integer :: ii,ierr,iexc,iexct,ios,iprint,irps,it,icmod,lpopt
+ integer :: ii,ierr,iexc,iexct,ios,irps,it,icmod,lpopt
  integer :: jj,kk,ll,l1,lloc,lmax,lt,inline
- integer :: mch,mchf,mmax,n1,n2,nc,nlim,nlloc,nlmax,irpsh,nrl
- integer :: nv,irct,ncnf,nvt
+ integer :: mch,mmax,nc,nlim,nrl
+ integer :: nv,irct,ncnf
  integer :: iprj,mxprj
- integer :: ircmax,ircmin,ipsmax,irx,irxt,irxmin,irxmax,irxn,iter,iter2
+ integer :: ircmax,ircmin,irx,irxmin,irxmax,iter
  integer,allocatable :: npa(:,:)
 !
- integer :: dtime(8),na(30),la(30),np(6)
+ integer :: na(30),la(30)
  integer :: nacnf(30,5),lacnf(30,5),nvcnf(5)
- integer :: nat(30),lat(30),indxr(30),indxe(30)
  integer :: irc(6),nodes(4)
- integer :: nproj(6),npx(6),lpx(6)
+ integer :: nproj(6)
  integer :: ncon(6),nbas(6)
 
  real(dp) :: fcrossover
 
- real(dp) :: al,amesh,csc,csc1,deblt,depsh,depsht,drl,eeel
+ real(dp) :: al,amesh,depsh,drl,eeel
  real(dp) :: ekvnl,eexc
- real(dp) :: emax,epsh1,epsh1t,epsh2,epsh2t
- real(dp) :: et,etest,ebar,emin,sls
+ real(dp) :: emax,epsh1,epsh2
+ real(dp) :: et,ebar,emin,sls
  real(dp) :: fcfact,rcfact,dvloc0
- real(dp) :: rr1,rcion,rciont,rcmax,rlmax,rpkt
+ real(dp) :: rr1,rcmax,rlmax
  real(dp) :: sf,zz,zion,zval,etot
- real(dp) :: xx,fcr,drtau,rdmin,tdmin,mrho0,mtau0
+ real(dp) :: xx,mrho0,mtau0
  real(dp) :: epstot
- real(dp) :: xdummy,fpt
- real(dp) :: rcr,xcr
- real(dp) :: dltetot,taupsmax,taudiff0,rhodiff0,rhopsmax
+ real(dp) :: dltetot,taupsmax,rhopsmax
 !
- real(dp) :: cl(6),debl(6),ea(30),ep(6),fa(30),facnf(30,5)
- real(dp) :: eapbe(30),eacopy(30),srerr(30)
- real(dp) :: fat(30,2)
- real(dp) :: fnp(6),fp(6)
+ real(dp) :: debl(6),ea(30),ep(6),fa(30),facnf(30,5)
+ real(dp) :: eapbe(30)
  real(dp) :: qcut(6),qmsbf(6),rc(6),rc0(6)
  real(dp) :: rpk(30)
- real(dp) :: epx(6),fpx(6)
 
  real(dp), allocatable :: evkb(:,:),cvgplt(:,:,:,:),qq(:,:)
  real(dp), allocatable :: rr(:)
@@ -104,10 +98,10 @@
  real(dp), allocatable :: u0(:),u0p(:)
  real(dp), allocatable :: work(:)
 
- character*2 :: atsym,tstsr
+ character*2 :: atsym
  character*4 :: psfile
 
- logical :: srel,cset
+ logical :: srel
  logical :: nderr
 
  write(6,'(a/a/a/)') &
@@ -148,7 +142,7 @@
  read(5,*,iostat=ios) atsym,zz,nc,nv,iexc,psfile
  call read_error(ios,inline)
 !DEFAULT SUBSTITUTONS FOR META-INCOMPATABLE DATA
- iexc=5
+! iexc=5
 
 !TEMPORARY
 !psfile='none'
@@ -285,7 +279,7 @@
 
  rr1=0.0005d0/zz
  rr1=dmin1(rr1,0.0005d0/10)
- mmax=dlog(45.0d0 /rr1)/al
+ mmax=int(dlog(45.0d0 /rr1)/al) ! should this be floor or ceil?
 
 !calculate zion for output
  zion=zz

@@ -58,10 +58,13 @@
  real(dp), allocatable :: rvp(:),rv(:),excca(:),difxc(:)
  real(dp), allocatable :: exca(:),vxcd(:),rhot(:)
  real(dp), allocatable :: foutv(:),foutx(:),foutfc(:)
+ real(dp), allocatable :: tau_zero(:),vtau_tmp(:)
 
  allocate(rvp(mmax),rv(mmax),excca(mmax),difxc(mmax))
  allocate(exca(mmax),vxcd(mmax),rhot(mmax))
  allocate(foutv(mmax),foutx(mmax),foutfc(mmax))
+ allocate(tau_zero(mmax),vtau_tmp(mmax))
+ tau_zero(:) = 0.0d0
 
 
  al = 0.01d0 * dlog(rr(101) / rr(1))
@@ -131,10 +134,8 @@
    call excpzca(rhot,vxc,exca,mmax)
  else if(iexc .eq. 4) then
    call excggc(rhot,vxc,exca,rr,mmax)
-!else if(iexc .eq. 5) then
-!  call exc_qe_pbe(al,rhot,vxc,exca,rr,mmax)
-!else if (iexc < 0) then
-!  call exc_libxc(iexc,al,rhot,vxc,exca,rr,mmax)
+ else if (iexc < 0) then
+   call exc_libxc_m(iexc,al,rhot,tau_zero,vxc,vtau_tmp,exca,rr,mmax)
  else
    write(6,'(/a,i4)') 'vout: ERROR bad input iexc =',iexc
    stop
@@ -168,7 +169,7 @@
 !  else if(iexc .eq. 5) then
 !    call exc_qe_pbe(al,rhoc,vxcd,excca,rr,mmax)
    else if (iexc < 0) then
-     call exc_libxc(iexc,al,rhoc,vxcd,excca,rr,mmax)
+     call exc_libxc_m(iexc,al,rhoc,tau_zero,vxcd,vtau_tmp,excca,rr,mmax)
    else
      write(6,'(/a,i4)') 'vout: ERROR bad input iexc =',iexc
      stop
@@ -194,6 +195,7 @@
  deallocate(rvp,rv,excca,difxc)
  deallocate(exca,vxcd,rhot)
  deallocate(foutv,foutx,foutfc)
+ deallocate(tau_zero,vtau_tmp)
  return
 
  end subroutine vout

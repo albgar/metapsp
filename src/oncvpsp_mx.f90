@@ -154,7 +154,7 @@
  end if
 
 !DEFAULT SUBSTITUTONS FOR META-INCOMPATABLE DATA
- iexc=5
+! iexc=5
 
 !TEMPORARY
 !psfile='none'

@@ -51,7 +51,7 @@
  real(dp) :: eeel,eexc,etot
 
 !Local function
- real(dp) :: tfapot,fcrossover
+ real(dp) :: fcrossover
 
 !Local variables
  integer ii,nsm1,nsm2
@@ -163,9 +163,9 @@
 
    call excr2scan01_m(al,rho,tau,vxc,vtau,exca,rr,mmax)
 
-!if(.false.) then
 
 ! smoothing cutoffs
+ nsm1 = 1
  do ii=1,mmax
 !  if(rr(ii) > 1.0d2*rr(1) .or. rr(ii) >5.0d-3) then
    if(rr(ii) > 1.0d1*rr(1) .or. rr(ii) >5.0d-4) then
@@ -174,6 +174,7 @@
    end if
  end do
 
+ nsm2 = 1
  do ii=1,mmax
    if(rr(ii) > 10.0d0*rr(nsm1)) then
      nsm2=ii
@@ -193,10 +194,9 @@
 
    vxc(ii)=fcrossover(xcr)*vxc(ii) + (1.0d0-fcrossover(xcr))*vxcsm(ii)
   end do
-!end if !.false.
 
-!else if(iexc <0) then
-!  call exc_libxc_m(iexc,al,rho,tau,vxc,vtau,exca,rr,mmax)
+ else if(iexc < 0) then
+   call exc_libxc_m(iexc,al,rho,tau,vxc,vtau,exca,rr,mmax)
  else
    write(6,'(/a,i7)') 'ERROR vout_m: bad input iexc =',iexc
    stop
