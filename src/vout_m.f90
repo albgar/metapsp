@@ -51,7 +51,7 @@
  real(dp) :: eeel,eexc,etot
 
 !Local function
- real(dp) :: tfapot,fcrossover
+ real(dp) :: fcrossover
 
 !Local variables
  integer ii,nsm1,nsm2
