@@ -50,13 +50,12 @@
 
 !Input/Output variables
  real(dp) :: vkb(mmax,mxprj,4),evkb(mxprj,4)
- real(dp) :: vr(mmax,mxprj,6)
  integer :: nlim
 
 !Local variables
  integer :: ii,ipk,jj,kk,l1,info,np,nherr
  real(dp) :: apk,sn,tt
- real(dp) :: al,als,sls,ff,tmp,herr
+ real(dp) :: al,als,sls,tmp,herr
  real(dp) :: bb(mxprj,mxprj),bbev(mxprj),bbi(mxprj,mxprj)
  real(dp) :: sovl(mxprj,mxprj),sovlev(mxprj),smhalf(mxprj,mxprj)
  real(dp) :: sphalf(mxprj,mxprj)

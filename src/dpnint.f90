@@ -86,11 +86,11 @@
    zz=tt(jj)
 
    if(mod(npoly,2)==1) then
-    istart=imin-npoly/2
+    istart=imin-int(npoly/2.0d0)
    else if(zz-xx(imin) < xx(imax)-zz) then
-     istart=imin-npoly/2
+     istart=imin-int(npoly/2.0d0)
    else
-     istart=imax-npoly/2
+     istart=imax-int(npoly/2.0d0)
    end if
 
    istart = min(istart, nn - npoly)

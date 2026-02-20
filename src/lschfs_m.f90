@@ -62,7 +62,7 @@
  real(dp) :: aei,aeo,aii,aio,als,cn !functions in aeo.f90
 !real(dp) :: aeo, aio, als, cn
  real(dp) :: fss, tfss, gamma, ro, xx, ff, rcmin
- real(dp) :: sls, sn, uout, upout, tmp
+ real(dp) :: sls, sn, uout, upout
  integer :: ii, it,node
 
  real(dp), allocatable :: upp(:),cf(:),dv(:),fr(:),frp(:),dvtau(:)

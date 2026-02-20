@@ -60,30 +60,29 @@
 !Output variables
  integer :: it,ierr
  real(dp) :: etotk,dltetot
- real(dp) :: ea(30),rpk(30),eatst(30,2)
+ real(dp) :: ea(30),rpk(30)
  real(dp) :: rho(mmax),vi(mmax),tau(mmax),vitau(mmax)
  real(dp) :: rhoc(mmax),tauc(mmax)
  real(dp) :: vh(mmax),vxc(mmax)
- real(dp) :: perf(3)
+
 
 !Local function
- real(dp) :: tfapot,fcrossover
+
 
 !Local variables
  integer :: mch
  real(dp) :: amesh,al
- real(dp) :: dr,eeel,eexc,et,rl,rl1,sd,sf,sn,st,eeig,etot0,etot1,etot,detot
- real(dp) :: thl,vn,vntau,zion
- real(dp) :: sls,rcr,xcr
+ real(dp) :: eeel,eexc,et,sf,sn,eeig,etot0,etot1,etot,detot
+ real(dp) :: zion
+ real(dp) :: sls
  integer :: ii,jj,nsm1,nsm2
  logical :: convg
 
  real(dp), allocatable :: u(:),up(:),u0(:,:),u0p(:,:)
  real(dp), allocatable :: vo(:),vi1(:),vo1(:)
  real(dp), allocatable :: work(:)
- real(dp), allocatable :: rh(:), rhgrd(:),rhpp(:),rhlap(:)
+
  real(dp), allocatable :: votau(:),vi1tau(:),vo1tau(:)
- real(dp), allocatable :: dpr(:), dppr(:), dlap(:), dvtau(:), hu(:)
  real(dp), allocatable :: vxcsm(:),votausm(:)
 
 !real(dp), parameter ::  bl=0.5d0 ! blend parameter

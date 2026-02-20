@@ -59,10 +59,10 @@
  real(dp) :: aei,aeo,aii,aio,als !functions in aeo.f90
  real(dp) :: de,emax,emin
  real(dp) :: eps,fss,tfss,gamma,ro,sc
- real(dp) :: sls,sn,cn,uout,upin,upout,xkap,tmp
+ real(dp) :: sls,sn,cn,uout,upin,upout,xkap
  real(dp) :: ff, rcmin
  real(dp) :: amesh,al,xx
- integer :: ii,it,jj,imch,nint,node,nin
+ integer :: ii,it,imch,nint,node,nin
 
  real(dp), allocatable :: dv(:),fr(:),frp(:)
  real(dp), allocatable :: cfm(:),cfmp(:)

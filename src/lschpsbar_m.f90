@@ -55,10 +55,9 @@
  real(dp) :: aei,aeo,aii,aio !functions in aeo.f90
  real(dp) :: de,uumax
  real(dp) :: eps,ro,sc,stht,ctht
- real(dp) :: sls,sn,cn,uout,upin,upout,ur,xkap,xkap2,xx
+ real(dp) :: sls,sn,cn,uout,upin,upout,xkap,xkap2,xx
  real(dp) :: amesh,al,als,tmp
  integer :: ii,imin,it,mch,mchb,nint,node,nin
- logical :: maxset
 
  real(dp), allocatable :: upp(:),cf(:),dvtau(:)
  allocate(upp(mmax),cf(mmax),dvtau(mmax))
@@ -186,7 +185,7 @@
 ! start inward integration at 10*classical turning
 ! point with simple exponential
 
-     nin=mch+2.3d0/al
+     nin=mch+int(2.3d0/al)
      if(nin<mbar-4) then
        if(nin+4>mmax) nin=mmax-4
        xkap=dsqrt(sls/rr(nin)**2 + 2.0d0*(vv(nin)-ee))

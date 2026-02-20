@@ -54,14 +54,14 @@ integer :: irca(6)
  
 !Local variables
   real(dp), allocatable :: vfullw(:),vtauw(:),vwell(:)
- real(dp) :: al,cwell,et,xx,rwell,rwmax,rwmin,rwscale,umax,sls
+ real(dp) :: al,cwell,et,xx,rwell,rwmax,rwmin,umax
  real(dp) :: rwmin0,rwmax0
 
 !external function
  real(dp) :: fcrossover
 
  real(dp),parameter :: eps=1.0d-8
- integer :: ii,ircmax,iter,ierr,iumax,l1,itrwell,ivmx,nn,nnloop
+ integer :: ii,ircmax,ierr,iumax,l1,itrwell,nn,nnloop
  logical :: convg
 
  allocate(vfullw(mmax),vtauw(mmax),vwell(mmax))

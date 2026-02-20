@@ -61,7 +61,7 @@
  real(dp) :: sls,sn,cn,uout,upin,upout,xkap
  real(dp) :: ff, rcmin
  real(dp) :: amesh,al,xx
- integer :: ii,it,imch,nint,node,nin
+ integer :: ii,it,nint,node,nin
 
  real(dp), allocatable :: upp(:),cf(:),dv(:),fr(:),frp(:)
  allocate(upp(mmax),cf(mmax),dv(mmax),fr(mmax),frp(mmax))
@@ -219,7 +219,7 @@
 ! point with simple exponential
   
 !    nin=mch+2.3d0/al
-     nin=mch+3.4d0/al
+     nin=mch+int(3.4d0/al)
      if(nin+4>mmax) nin=mmax-4
      xkap=dsqrt(sls/rr(nin)**2 + 2.0d0*(vv(nin)-ee))
   

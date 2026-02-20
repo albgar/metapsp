@@ -57,13 +57,12 @@
 
 
 !Local variables
- real(dp) :: aei,aeo,aii,aio,cn
+ real(dp) :: cn
  real(dp) :: de
- real(dp) :: eps,ro,sc
+ real(dp) :: eps,ro
  real(dp) :: sls,sn,uout,upin,upout
- real(dp) :: amesh,al,als,tmp
- real(dp) :: rc,xkap
- integer :: ii,it,jj,nin,nint,node
+ real(dp) :: amesh,al,als
+ integer :: ii,nin,nint,node
 
  real(dp), allocatable :: upp(:),cf(:),dvtau(:)
  allocate(upp(mmax),cf(mmax),dvtau(mmax))

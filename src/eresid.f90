@@ -66,17 +66,15 @@
 
 !Local variables
  real(dp), allocatable :: rlin(:),uulin(:),sbf(:),ps0(:)
- real(dp), allocatable :: erdot(:),ereval(:),erevec(:,:)
  real(dp), allocatable :: psnull(:,:),tpsnull(:),psnullq(:)
  real(dp), allocatable :: dac0(:),dacdot(:,:),dacmat(:,:,:)
  real(dp), allocatable :: acdot(:),acmat(:,:)
- real(dp), allocatable :: work(:),wmat(:,:),wev(:),wvec(:)
  real(dp) :: sb_out(5)
- real(dp) :: ac0,rc,ps0q,tps0,xx,qq,qq4,sn,tn,td
+ real(dp) :: ac0,rc,ps0q,tps0,xx,qq,qq4
  real(dp) :: dr,dq
 
- integer :: nrlin,nq,irclin,mmaxlin
- integer :: ii,info,iq,jj,kk,ll1
+ integer :: nq,irclin,mmaxlin
+ integer :: ii,iq,jj,ll1
 
 
 ! new calculations of dq, dr
@@ -89,16 +87,16 @@
 
 !set up linear radial mesh
  rc=rr(irc)
- irclin=rc/dr + 1.5d0
+ irclin=int(rc/dr + 1.5d0)
  dr=rc/(irclin-1)
 
  do ii=mmax,1,-1
    if(abs(uu(ii))>1.0d-10) then
-     mmaxlin=rr(ii)/dr - 2.0d0
+     mmaxlin=int(rr(ii)/dr - 2.0d0)
      exit
     end if
  end do
- mmaxlin=rr(mmax)/dr - 1.5d0 !leave non-zero room for cubic interpolation
+ mmaxlin=int(rr(mmax)/dr - 1.5d0) !leave non-zero room for cubic interpolation
 
  allocate(rlin(mmaxlin),uulin(mmaxlin),ps0(mmaxlin))
  allocate(psnull(irclin,nnull),tpsnull(nnull),psnullq(nnull))
@@ -141,7 +139,7 @@
 !inward from qmax (considered infinity) to qq=0, saving snapshots along the
 !way
 
- nq=qmax/dq+1
+ nq=int(qmax/dq+1.0d0)
 
 !null accumulators and running registers
 

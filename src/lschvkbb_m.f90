@@ -68,7 +68,7 @@
  real(dp), allocatable :: upp(:),cf(:),dvtau(:)
 !New for vkb total energy contribution
  real(dp) :: gg0(4)
- real(dp) :: etest,eloc,enloc,ekin
+ real(dp) :: eloc,enloc,ekin
  real(dp), allocatable :: vkbt(:),work(:),tau(:)
 
  allocate(upp(mmax),cf(mmax),dvtau(mmax))

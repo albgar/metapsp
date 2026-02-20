@@ -49,7 +49,7 @@
  integer, parameter :: dp=kind(1.0d0)
 
 !Input variables
- integer :: lmax,lloc,mmax,mxprj,nlim,ircmin
+ integer :: lmax,lloc,mmax,mxprj,ircmin
  integer :: npa(mxprj,6),irc(6),nproj(6)
  real(dp) :: zz
  real(dp) :: rr(mmax),vp(mmax,5),vfull(mmax),vkb(mmax,mxprj,4)
@@ -60,7 +60,7 @@
 !Output variables - printing only
 
 !Local variables
- integer :: ll,l1,ii,jj,ierr,mch,mchf
+ integer :: ll,l1,ierr,mch,mchf
  integer :: iprj,nnae,nnp,npr
  real(dp) :: al,emax,emin,ebar,etest,sls,umch,upmch,uldf,gam,gpr
  real(dp), allocatable :: uu(:),up(:)

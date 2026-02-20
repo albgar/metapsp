@@ -33,8 +33,7 @@ CONTAINS
   !****************************************************
   SUBROUTINE Init_GlobalConstants()
 
-    INTEGER :: i
-    REAL(8)    :: tmp , a1,a2,a3
+    REAL(8)    :: a1,a2,a3
 
     ! Calculate machine accuracy
     machine_precision = 0

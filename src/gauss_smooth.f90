@@ -39,7 +39,7 @@
  real(dp), allocatable :: yyp(:),yypsm(:),work(:),work2(:)
  real(dp) :: wts(-100:100)
  real(dp) :: zs1(100),zs2(100),zs3(100),zs4(100),zs5(100)
- real(dp) :: al,xx,dx,sm,snorm,tt,csm,yypmin
+ real(dp) :: al,xx,dx,sm,snorm,csm,yypmin
  integer :: ii,jj,kk,nlim,next
 
 

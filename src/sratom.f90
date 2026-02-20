@@ -63,7 +63,7 @@
 !Local variables
  integer :: nin,mch
  real(dp) :: amesh,al
- real(dp) :: dr,eeel,eexc,et,rl,rl1,sd,sf,sn,eeig,etot0,etot1,detot
+ real(dp) :: dr,eeel,eexc,et,rl,rl1,sd,sf,sn,eeig,etot1,detot
  real(dp) :: thl,vn,zion
  integer :: ii,jj
  logical :: convg

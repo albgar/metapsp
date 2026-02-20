@@ -99,14 +99,14 @@ IMPLICIT NONE
   REAL(8) :: rr,ss,tt,sigma
   REAL(8) :: kF,ks,rs,U,s,p,t,W,baralpha
   REAL(8) :: gx,x,h0x,h1x,fx,ffx,exarg,ddfx,vxtau,ex,vx
-  REAL(8) :: ELDA,ELDA0,betc,fc,ddfc,w1,w0,ginfinity,H0c,H1c,ec0,ec1,y,yy
+  REAL(8) :: ELDA,ELDA0,fc,ddfc,w1,w0,ginfinity,H0c,H1c,ec0,ec1,y
   REAL(8) :: beta,srs,ddLDA,difddLDA,gg,corarg,ddy,vctau
   REAL(8) :: alphadenom,dalphadn,dalphads
   REAL(8) :: gxp,dpdn,dgxdn,dpds,dgxds,drsdn,dt2ds,dt2dn,t2
   REAL(8) :: h1xx,xp,dh1xdn,dh1xds,vxn,vxs
   REAL(8) :: vcn,vcs,dLDA0dn,dH0cdn,dw0dn,dgindn,dw1dn
   REAL(8) :: dH0cds,dginds,dbetadn,dif2ddLDA,dLDAdn
-  REAL(8) :: pp,dppds,dppdn,dyds,dydn,dUdn,dUds,dWds,dWdn
+  REAL(8) :: pp,dppds,dppdn,dyds,dydn,dUdn,dWds,dWdn
   REAL(8) :: term1,term4,dddyds,dddydnp,dddydnw,dddydnr,dH1cds
   REAL(8) :: stf1,stf2,stf3,stf4,stf5,stf6,stf7
   REAL(8) :: dddydnn,dddydn,dH1cdwn,dH1cdn,dec1dn,dec1ds

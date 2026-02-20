@@ -36,7 +36,7 @@
 !Local variables
 
  real(dp) :: wts(-50:50)
- real(dp) :: xx,dx,sm,snorm,tt
+ real(dp) :: xx,dx,sm,snorm
  integer :: ii,jj,nlim
 
 !check that ncon is odd

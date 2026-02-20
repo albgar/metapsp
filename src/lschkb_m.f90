@@ -42,7 +42,6 @@
 !Input variables
  integer :: mmax,mch
  real(dp) :: rr(mmax),vv(mmax),vkb(mmax),vtau(mmax),dvtau(mmax)
- real(dp) :: zz
  integer :: nn,ll
  
 !Output variables
@@ -53,7 +52,7 @@
 
 !Local variables
  real(dp) :: amesh,al
- real(dp) :: aeo, aio, als, cn, tmp
+ real(dp) :: aeo, aio, als, tmp
  real(dp) :: sls, uout, upout
  real(dp) :: akb,ckb
  integer :: ii, it
