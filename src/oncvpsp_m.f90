@@ -840,7 +840,7 @@
 
  if(trim(psfile)=='none') stop
 
- if(trim(psfile)=='psp8') then
+ if(trim(psfile)=='psp8' .or. trim(psfile)=='all') then
 
   rhomod(:,4)=taups(:)
   rhomod(:,5)=taumod(:)
@@ -851,7 +851,7 @@
 &             epsh1,epsh2,depsh,rlmax,psfile)
  end if
 
- if(trim(psfile)=='upf') then
+ if(trim(psfile)=='upf' .or. trim(psfile)=='all') then
   call upfout_m(lmax,lloc,rc,vkb,evkb,nproj,rr,vpuns,rho,rhomod, &
 &             taups,taumod, &
 &             zz,zion,mmax,mxprj,iexc,icmod,nrl,drl,atsym,epstot, &
@@ -860,7 +860,7 @@
 &             epsh1,epsh2,depsh,rlmax,psfile,uupsa,ea,srel)
  end if
 
- if(trim(psfile)=='psml') then
+ if(trim(psfile)=='psml' .or. trim(psfile)=='all') then
 
   irct=ircmax
 
