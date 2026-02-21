@@ -1,7 +1,13 @@
 # metapsp
 MetaGGA version of the oncvpsp package to generate pseudopotentials, from Don Hamann
 
-## Installation and usage
+Certain xc functionals are available hard-coded in metapsp, for positive values of the 
+iexc input variable. The [Libxc library](http://www.tddft.org/programs/octopus/wiki/index.php/Libxc)
+is now supported to provide all other functionals: use a negative value of iexc, combining
+the correlation and exchange codes from Libxc, e.g. -001009 for LDA,  -101130 for GGA-PBE,
+or -642645 for R2SCAN01.
+
+## Installation
 
 ### With CMake
 
@@ -15,54 +21,51 @@ not enabled yet. Should be easy to import from oncvpsp normal repo
 
 3. `cd tests/data; evaluate TEST.report`
 
-The code provided here is intended for a Linux or Unix system with a Fortran 95 compiler.
+The code provided here is intended for a Linux or Unix system with a Fortran compiler.
 Your system must have LAPACK and BLAS installed to compile ONCVPSP, and
 gnuplot installed and in your `$PATH` to run it as recommended.  If these are
 not already on your system, they are available from <www.netlib.org/lapack>
 and <www.gnuplot.info>. 
 
-For the moment (release 1.0.1) only a hard coded R2SCAN01 is available as mGGA functional.
-In the near future Libxc will be supported
-[see here](http://www.tddft.org/programs/octopus/wiki/index.php/Libxc).
-
-
-# BELOW NOT ADAPTED YET. TODO
-
-
 To take advantage of the improved graphics in release 3.1.1, gnuplot
 version 4.6 (or later) is required (see [release_notes.md](doc/release_notes.md)
 for a workaround if this is not available).
 
-To compile, edit `makefile.inc` in this directory appropriately for your
-libraries, compiler, and optimization flags. In the main directory,
+To compile, edit the `make.inc` file in this directory appropriately for your
+libraries, compiler, and optimization flags. You should add flags for the Libxc library linking, e.g.:
+
+```
+LIBXC_ROOT = /Users/username/CODES/LIBXC/libxc
+
+LIBS   += -L$(LIBXC_ROOT)/src/.libs -lxcf03 -lxc
+FFLAGS += -I$(LIBXC_ROOT)/src
+FCCPPFLAGS += -I$(LIBXC_ROOT)/include
+CPPFLAGS += -I$(LIBXC_ROOT)/include
+```
+
+and for PSML format output you need the XMLF90 library as well for xml file format
+
+```
+XMLF90_ROOT = /Users/username/CODES/XMLF90/1.6.3/
+
+LIBS += -L$(XMLF90_ROOT)/lib -lxmlf90
+FFLAGS += -I$(XMLF90_ROOT)/include
+```
+
+
+Then in the src directory,
 
     make all >& make.log
 
-and the executables `oncvpsp.x` and `oncvpsp_nr.x` should be created in `src`.
-As of version 2.0.1, the relativistic executable `oncvpsp_r.x` is also made.
-I have most recently been using gfortran-4.7.2, but most of the code has
-been successfully compiled using an old ifort compiler.
+and the executables `oncvpspm.x` should be created. Be sure to change the paths to this executable in the scripts `scripts/runm.sh` and `scripts/runmsr.sh`.
 
-Make runs `./set_path` script. This sets the correct path for your installation
-in the various shell scripts in scripts, and duplicates them in the tests directory.
+To test the executable, you can go to `tests/data` and run the `runm.sh` script for each `<prefix>.dat` file. This produces a `<prefix>.out` file which is compared the `tests/ref/<prefix>.out` files to those in the `refs` and `refs_sr` directories.
 
-Make then runs `tests/data/Test.sh` testing a full set of features (as of
-3.2.1). For each `<prefix>.dat` file, this produces a `<prefix>.out` file.
-This is compared with `tests/ref/<prefix>.out` using the `fldiff` utility from
-Abinit, and produces `<prefix>.diff`, and summary lines from all diffs
-are collected in `TEST.report`.  If a reported summary error appears to be
-non-trivial, look at the `<prefix>.diff`.
+## Usage
 
-If `tests/compare.sh` fails, check the first line of `scripts/fldiff.pl`
-and make sure it points to your Perl executable. Running `83_Bi` requires
-Libxc, and the program will stop with an error message if this was not included.
-
-Once you have successfully built the code it would be a good idea to
-follow the steps outlined in [users_guide](doc/users_guide.md).
-
-`oncvpsp.x` is designed to be run by the script `run.sh` found in `tests`.
+`oncvpspm.x` is designed to be run by the script `runm.sh` found in `scripts`.
 You will probably want to create a new directory in the oncvpsp main
-directory for your own psp input data and results.  The input should be
+directory for your own psp input data and results. The input should be
 named `<prefix>.dat`, and the output will be `<prefix>.out`. The command
 in your new directory
 
@@ -82,33 +85,24 @@ will do the obvious, and the command
 will cause an ABINIT-readable pseudopotential file in the psp8 format, or a
 Quantum ESPRESSO-readable pseudopotential in the UPF format to be created in the
 `~/<pspdirectory>`.  The plotting and pseudopotential data are all saved in the
-`<prefix>.out` file.  The last input datum on the first data line determines
-which format is produced by ONCVPSP.  A copy of the input data is also
-saved at the head of the `<prefix>.out` file.  The remaining text above the
+`<prefix>.out` file. The last input datum on the first data line determines
+which format is produced by METAPSP.  A copy of the input data is also
+saved at the head of the `<prefix>.out` file. The remaining text above the
 "DATA FOR PLOTTING" line reports a variety of consistency checks, information
 about the pseudo wave functions, diagnostic checks, and convergence
 information (now also plotted).
 
-To use relativistic psps from release 2.0.2 with abinit, the supplied patch
-must be applied to abinit-7.4.3, the current release (01/20/2014).  The
-patch should be copied into the abinit-7.4.3 main directory, the command
-
-     patch -p0 <abinit-7.4.3_psp8.patch
-
-executed, and `make` re-run.  The new 7.6.1 patch works with 7.6.1 and 7.6.2.
-7.6.3 and beyond no longer need patching.
-
-The non-relativistic executable `src/oncvpsp_nr.x` is run by `tests/run_nr.sh`,
-and the fully-relativistic one `src/oncvpsp_r.x` by `tests/run_r.sh`.
+The executable `src/oncvpspm.x` is run in non-relativistic mode by `scripts/runm.sh`,
+and in scalar-relativistic mode using the same executable but with `scripts/runmsr.sh`.
 Please see the files in `doc` directory for details on the code, input file format, etc.
 
 ## Documentation
 
-Documentation available at [https://oncvpsp.github.io/oncvpsp/](https://oncvpsp.github.io/oncvpsp/)
+Documentation may one day be available at [https://oncvpsp.github.io/metapsp/](https://oncvpsp.github.io/metapsp/)
 
 ## How to cite metapsp
 
-If you use oncvpsp in your research, please consider citing the
+The meta-GGA version of the code has not yet been written up (Feb 2026) but should be soon. It builds on the previous semilocal functional version, oncvpsp. If you use oncvpsp in your research, please consider citing the
 [following work](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.88.085117):
 
 > Optimized norm-conserving Vanderbilt pseudopotentials
