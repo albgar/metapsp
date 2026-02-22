@@ -1,8 +1,8 @@
 # Makefile for ONCVPSP
 #
-# Copyright (c) 1989-2024 by D. R. Hamann, Mat-Sim Research LLC and Rutgers
-# University
+# Copyright (c) 1989-2026 by D. R. Hamann, Mat-Sim Research LLC and Rutgers University
 # Copyright (c) 2015-2017 by Alberto Garcia (PSML part)
+# Copyright (c) 2026 by Matthieu Verstraete (refactoring, libxc interface)
 #
 
 include ../make.inc
@@ -16,7 +16,7 @@ WXML_INC  = -I$(WXML_DIR)
 # libxc: optional, controlled by LIBXC_ROOT in make.inc
 ifdef LIBXC_ROOT
   LIBXC_OBJ  = exc_libxc.o
-  LIBS      += -L$(LIBXC_ROOT)/src/.libs -lxc
+  LIBS      += -L$(LIBXC_ROOT)/src/.libs -L$(LIBXC_ROOT)/lib -lxc
   FFLAGS    += -I$(LIBXC_ROOT)/src
   FCCPPFLAGS += -I$(LIBXC_ROOT)/include
   CPPFLAGS  += -I$(LIBXC_ROOT)/include

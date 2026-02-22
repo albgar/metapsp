@@ -24,7 +24,7 @@ Both link against LAPACK/BLAS, the bundled wxml library, and (optionally) libxc.
 The `iexc` input parameter selects the XC functional.  Positive values use
 built-in implementations; negative values require libxc.
 
-| `iexc` | Functional        | Type     | Routine           |
+| `iexc` | Functional         | Type     | Routine            |
 |--------|--------------------|----------|--------------------|
 | 1      | Wigner             | LDA      | `excwig`           |
 | 2      | Hedin-Lundqvist    | LDA      | `exchdl`           |
@@ -45,7 +45,7 @@ iexc = -(id1 * 1000 + id2)
 ```
 
 where `id1` and `id2` are libxc functional IDs (exchange and correlation,
-respectively).  Set `id2 = 0` when using a single combined XC functional.
+in any order).  Set one of them to 0 (e.g. `id2 = 0`) when using a single combined XC functional.
 
 **Example:** R2SCAN01 via libxc:
 ```
@@ -62,8 +62,10 @@ Supported libxc families: LDA (family 1), GGA (family 2), meta-GGA (family 4).
 ### libxc interface implementation (`src/exc_libxc.f90`)
 
 The interface uses direct C bindings via `iso_c_binding` rather than the
-libxc Fortran wrapper module `xc_f03_lib_m`.  This was necessary because
-on macOS ARM64 (Apple Silicon), gfortran's `-ffpe-trap` flags cause meta-GGA
+libxc Fortran wrapper module `xc_f03_lib_m` to avoid dependencies on the Fortran
+module format.
+
+Note that on macOS ARM64 (Apple Silicon), gfortran's `-ffpe-trap` flags cause meta-GGA
 evaluations inside the Fortran wrapper to deliver `SIGILL` instead of the
 expected floating-point exceptions.
 
@@ -97,7 +99,7 @@ to libxc, which expects physical densities.
 
 ## Enabling / disabling libxc
 
-libxc is optional.  The single toggle is the `LIBXC_ROOT` variable in
+libxc is optional. The single toggle is the `LIBXC_ROOT` variable in
 `make.inc`.
 
 ### With libxc
@@ -135,7 +137,7 @@ Always run `make clean` in `src/` after changing this setting.
 
 ### Building libxc from source
 
-Download libxc 6.x from https://libxc.gitlab.io/ and build:
+Download libxc 6.x or greater from https://libxc.gitlab.io/ and build:
 
 ```bash
 tar xzf libxc-6.x.y.tar.gz
@@ -148,7 +150,7 @@ make install
 ```
 
 Set `LIBXC_ROOT` to the install prefix, or to the source tree root if
-linking against the build directory (the Makefile uses
+linking against the build directory (the Makefile also checks
 `$(LIBXC_ROOT)/src/.libs` for the library path).
 
 
@@ -198,7 +200,7 @@ If you need to link against an external full xmlf90 installation instead
 
    Uncomment and set the xmlf90 paths:
 
-   ```makefile
+   ```Makefile
    XMLF90_ROOT = /path/to/xmlf90/install
    LIBS += -L$(XMLF90_ROOT)/lib -lxmlf90
    FFLAGS += -I$(XMLF90_ROOT)/include
