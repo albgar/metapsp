@@ -6,50 +6,48 @@
  
 ##### Edit the following lines to correspond to your compilers ####
 
-F77        = gfortran
-F90        = gfortran
-CC         = gcc
-FCCPP      = cpp
-
-FLINKER     = $(F90)
+F77        = /opt/homebrew/bin/gfortran
+F90        = /opt/homebrew/bin/gfortran
+FLINKER    = $(F90)
+CC         = /opt/homebrew/bin/gcc-15
+CPP        = /opt/homebrew/bin/cpp-15 -E -C
+FCCPP      = /opt/homebrew/bin/cpp-15 -E -C
 
 #FCCPPFLAGS = -ansi -DLIBXC_VERSION=301  #Use this for versions <301
 #FCCPPFLAGS = -ansi -DLIBXC_VERSION=400  #Use this for versions >400
 
+CPPFLAGS   = -P -std=c99 -DHAVE_FC_ISO_C_BINDING=1 #-ansi 
+FCCPPFLAGS = -P -std=c99 -DHAVE_FC_ISO_C_BINDING=1 #-ansi 
+
+
 ##### Edit the following optimization flags for your system ####
 
-#FFLAGS     = -O3 -ffast-math -funroll-loops
-
-FFLAGS     = -O3 -ffast-math -funroll-loops  -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
-
 #FFLAGS  = -ffpe-trap=invalid,zero,overflow -g -static
+#FFLAGS     = -O1 -funroll-loops  -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
+FFLAGS     = -O3 -ffast-math -funroll-loops  -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
 
 CFLAGS     = -O3		
 
 ##### Edit the following LAPACK and BLAS library paths for your system ####
 
-LIBS = -L/usr/local/lapack/lib -llapack -lrefblas
+LIBS = -L/Users/mverstra/CODES/LAPACK/ -llapack -lblas
 
-##### Edit the following for to use libxc if available #####
-##### Perhaps for a future release of metapsp #####
-
-#OBJS_LIBXC =	exc_libxc_stub.o
-
-# oncvpsp is compatible with libxc
-# To build oncvpsp with libxc, uncomment the e following lines and edit
-# the paths to point to your libxc library and include directories
+##### libxc library paths #####
+# Using libxc from: /Users/mverstra/CODES/LIBXC/libxc  (version 6.x)
 # make clean in src before rebuilding after changing this
 
-#LIBS += -L/usr/local/libxc/lib -lxcf90 -lxc
-#FFLAGS += -I/usr/local/libxc/include
+LIBXC_ROOT = /Users/mverstra/CODES/LIBXC/libxc
 
-#LIBS += -L/home/drh/abinit/fallbacks/exports/lib -lxcf90 -lxc
-#FFLAGS += -I/home/drh/abinit/fallbacks/exports/include
+LIBS   += -L$(LIBXC_ROOT)/src/.libs -lxcf03 -lxc
+FFLAGS += -I$(LIBXC_ROOT)/src
+FCCPPFLAGS += -I$(LIBXC_ROOT)/include
+CPPFLAGS += -I$(LIBXC_ROOT)/include
+#OBJS_LIBXC =   io_tools.o globalmath.o tools_mod.o exc_libxc.o # libxc_mod.o
 
-#OBJS_LIBXC =	functionals.o exc_libxc.o
+##### xmlf90 wxml library (bundled in src/xmlf90-wxml/) #####
+#XMLF90_ROOT = /Users/mverstra/CODES/XMLF90/1.6.3/
+#LIBS += -L$(XMLF90_ROOT)/lib -lxmlf90
+#FFLAGS += -I$(XMLF90_ROOT)/include
 
-
-LIBS += -L/usr/local/libxml/lib -lxmlf90
-FFLAGS += -I/usr/local/libxml/include
 
 

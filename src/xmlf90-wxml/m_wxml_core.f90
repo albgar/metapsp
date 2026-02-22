@@ -94,11 +94,15 @@ call add_to_buffer("-->", xf%buffer)
 end subroutine xml_AddComment
 
 !-------------------------------------------------------------------
-subroutine xml_AddCdataSection(xf,cdata)
+subroutine xml_AddCdataSection(xf,cdata,line_feed)
 type(xmlf_t), intent(inout)   :: xf
 character(len=*), intent(in)  :: cdata
+logical, intent(in), optional :: line_feed
 
 call close_start_tag(xf,">")
+if (present(line_feed)) then
+   if (line_feed) call add_eol(xf)
+endif
 call add_to_buffer("<![CDATA[", xf%buffer)
 call add_to_buffer(cdata, xf%buffer)
 call add_to_buffer("]]>", xf%buffer)

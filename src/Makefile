@@ -7,6 +7,12 @@
 
 include ../make.inc
 
+# Bundled xmlf90-wxml library (XML writing only)
+WXML_DIR  = xmlf90-wxml
+WXML_LIB  = $(WXML_DIR)/libwxml.a
+WXML_LIBS = -L$(WXML_DIR) -lwxml
+WXML_INC  = -I$(WXML_DIR)
+
 OBJS_ALLM =	globalmath_loc.o r2scanmod.o derivs.o \
 		exc_libxc.o fcrossover.o fphsft_m.o gnu_script_m.o \
 		lschfb_m.o lschfs_m.o lschkb_m.o lschps_m.o \
@@ -25,9 +31,9 @@ OBJS_ALL =	aeo.o check_data.o const_basis.o dpnint.o \
 		sbf_basis.o sbf_rc_der.o sratom.o tfapot.o \
 		vout.o vpinteg.o vploc.o wf_rc_der.o
 
-OBJS_M =	oncvpsp_m.o 
+OBJS_M =	oncvpsp_m.o
 
-OBJS_MX =	oncvpsp_mx.o 
+OBJS_MX =	oncvpsp_mx.o
 
 OBJS_PSML = 	m_getopts.o m_uuid.o m_psmlout_m.o
 
@@ -38,14 +44,18 @@ OBJS_OPSPMX =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_PSML) $(OBJS_MX)
 
 all: oncvpspm oncvpspmx
 
-oncvpspm:	$(OBJS_OPSPM)
-		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(LIBS) 
+# Build the bundled wxml library
+$(WXML_LIB):
+	$(MAKE) -C $(WXML_DIR) module
 
-oncvpspmx:	$(OBJS_OPSPMX)
-		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(LIBS) 
+oncvpspm:	$(WXML_LIB) $(OBJS_OPSPM)
+		$(FLINKER) -o oncvpspm.x $(OBJS_OPSPM) $(WXML_LIBS) $(LIBS)
 
+oncvpspmx:	$(WXML_LIB) $(OBJS_OPSPMX)
+		$(FLINKER) -o oncvpspmx.x $(OBJS_OPSPMX) $(WXML_LIBS) $(LIBS)
 
-#m_psmlout_m.o: m_uuid.o m_getopts.o
+# m_psmlout_m needs the wxml .mod files
+m_psmlout_m.o: $(WXML_LIB)
 
 #
 # This file might need to be compiled without optimization
@@ -56,10 +66,10 @@ exc_off_pbe.o: FFLAGS=$(FFLAGS_NOCHECKS)
 
 .F90.o:
 	$(FCCPP) $(FCCPPFLAGS) $*.F90  > $*_cpp.f90
-	$(F90) $(FFLAGS) $(INC) -o $*.o -c $*_cpp.f90
+	$(F90) $(FFLAGS) $(WXML_INC) $(INC) -o $*.o -c $*_cpp.f90
 
 .f90.o:
-	$(F90) $(FFLAGS) $(INC) -c $*.f90
+	$(F90) $(FFLAGS) $(WXML_INC) $(INC) -c $*.f90
 
 .f.o:
 	$(F90) $(FFLAGS) $(INC) -c $*.f
@@ -69,4 +79,4 @@ exc_off_pbe.o: FFLAGS=$(FFLAGS_NOCHECKS)
 
 clean:
 	 /bin/rm -f *.o  *.d  *.mod *.log *_cpp.f90
-
+	 $(MAKE) -C $(WXML_DIR) clean

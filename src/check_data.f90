@@ -55,7 +55,7 @@
  end if
 
  if(trim(psfile)/='psp8' .and. trim(psfile)/='upf' &
-&   .and. trim(psfile)/='psml' .and. trim(psfile)/='none') then
+&   .and. trim(psfile)/='psml' .and. trim(psfile)/='all' .and. trim(psfile)/='none') then
   write(6,'(a)') 'check_data: psfile must == psp8 or upf or psml or none'
   ierr=ierr+1
  end if
