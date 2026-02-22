@@ -13,8 +13,19 @@ WXML_LIB  = $(WXML_DIR)/libwxml.a
 WXML_LIBS = -L$(WXML_DIR) -lwxml
 WXML_INC  = -I$(WXML_DIR)
 
+# libxc: optional, controlled by LIBXC_ROOT in make.inc
+ifdef LIBXC_ROOT
+  LIBXC_OBJ  = exc_libxc.o
+  LIBS      += -L$(LIBXC_ROOT)/src/.libs -lxc
+  FFLAGS    += -I$(LIBXC_ROOT)/src
+  FCCPPFLAGS += -I$(LIBXC_ROOT)/include
+  CPPFLAGS  += -I$(LIBXC_ROOT)/include
+else
+  LIBXC_OBJ  = exc_libxc_stub.o
+endif
+
 OBJS_ALLM =	globalmath_loc.o r2scanmod.o derivs.o \
-		exc_libxc.o fcrossover.o fphsft_m.o gnu_script_m.o \
+		$(LIBXC_OBJ) fcrossover.o fphsft_m.o gnu_script_m.o \
 		lschfb_m.o lschfs_m.o lschkb_m.o lschps_m.o \
 		lschvkbbe_m.o lschvkbb_m.o lschvkbs_m.o polysmooth.o \
                 gauss_smooth.o \

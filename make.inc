@@ -32,17 +32,12 @@ CFLAGS     = -O3
 
 LIBS = -L/Users/mverstra/CODES/LAPACK/ -llapack -lblas
 
-##### libxc library paths #####
-# Using libxc from: /Users/mverstra/CODES/LIBXC/libxc  (version 6.x)
-# make clean in src before rebuilding after changing this
+##### libxc library (optional) #####
+# To enable libxc support, uncomment LIBXC_ROOT and point it to your
+# libxc installation (version 6.x).  Comment it out to build without libxc.
+# Run "make clean" in src/ after changing this setting.
 
 LIBXC_ROOT = /Users/mverstra/CODES/LIBXC/libxc
-
-LIBS   += -L$(LIBXC_ROOT)/src/.libs -lxcf03 -lxc
-FFLAGS += -I$(LIBXC_ROOT)/src
-FCCPPFLAGS += -I$(LIBXC_ROOT)/include
-CPPFLAGS += -I$(LIBXC_ROOT)/include
-#OBJS_LIBXC =   io_tools.o globalmath.o tools_mod.o exc_libxc.o # libxc_mod.o
 
 ##### xmlf90 wxml library (bundled in src/xmlf90-wxml/) #####
 #XMLF90_ROOT = /Users/mverstra/CODES/XMLF90/1.6.3/
