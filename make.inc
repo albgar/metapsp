@@ -41,7 +41,11 @@ LIBS = $(LAPACK_LIBS)
 #FCCPPFLAGS += -D__METAPSP_WITH_LIBXC
 
 
-LIBS += -L$(XMLF90_ROOT)/lib -lxmlf90
+# External xmlf90: set XMLF90_ROOT to the installed location.
+# If XMLF90_ROOT is not set, the in-tree src/xmlf90-wxml/ copy is used automatically.
+ifdef XMLF90_ROOT
+LIBS   += -L$(XMLF90_ROOT)/lib -lxmlf90
 FFLAGS += -I$(XMLF90_ROOT)/include
+endif
 
 

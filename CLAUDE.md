@@ -8,12 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build System
 
-**Prerequisites**: gfortran, gcc, LAPACK/BLAS, xmlf90 library, gnuplot (for visualization).
+**Prerequisites**: gfortran, gcc, LAPACK/BLAS, gnuplot (for visualization). xmlf90 is optional — an in-tree copy in `src/xmlf90-wxml/` is used automatically when `XMLF90_ROOT` is not set.
 
 Before building, `make.inc` must be edited for your system. Key variables:
 - `F90`, `F77`, `CC`, `FCCPP` — compilers
 - `LIBS` — LAPACK/BLAS paths
-- `XMLF90_ROOT` — path to installed xmlf90 library (required; see `doc/psml_build.txt` for build instructions)
+- `XMLF90_ROOT` — (optional) path to an externally installed xmlf90 library; if unset, `src/xmlf90-wxml/` is compiled in-tree (see `doc/psml_build.txt` for building an external copy)
 - `FCCPPFLAGS` — C preprocessor flags (needed when building with libxc: `-DLIBXC_VERSION=<version>`)
 
 For macOS (Homebrew), see `doc/make.inc_examples/make.inc_MacOSX_external_XMLF90` as a reference. On macOS ARM, IEEE floating-point exceptions must be suspended (they cause SIGILL otherwise).

@@ -31,6 +31,18 @@ OBJS_MX =	oncvpsp_mx.o
 
 OBJS_PSML = 	m_getopts.o m_uuid.o m_psmlout_m.o
 
+WXML_DIR  = xmlf90-wxml
+OBJS_WXML = $(WXML_DIR)/m_wxml_buffer.o     \
+            $(WXML_DIR)/m_wxml_dictionary.o  \
+            $(WXML_DIR)/m_wxml_elstack.o     \
+            $(WXML_DIR)/m_wxml_text.o        \
+            $(WXML_DIR)/m_wxml_core.o        \
+            $(WXML_DIR)/xmlf90_wxml.o
+
+ifndef XMLF90_ROOT
+OBJS_PSML  += $(OBJS_WXML)
+m_psmlout_m.o: $(OBJS_WXML)
+endif
 
 OBJS_OPSPM =	$(OBJS_ALL) $(OBJS_ALLM) $(OBJS_PSML) $(OBJS_M)
 
@@ -64,9 +76,21 @@ exc_off_pbe.o: FFLAGS=$(FFLAGS_NOCHECKS)
 .f.o:
 	$(F90) $(FFLAGS) $(INC) -c $*.f
 
+$(WXML_DIR)/%.o: $(WXML_DIR)/%.f90
+	$(F90) $(FFLAGS) $(INC) -c $< -o $@
+
+$(WXML_DIR)/m_wxml_core.o: \
+    $(WXML_DIR)/m_wxml_buffer.o \
+    $(WXML_DIR)/m_wxml_dictionary.o \
+    $(WXML_DIR)/m_wxml_elstack.o
+$(WXML_DIR)/xmlf90_wxml.o: \
+    $(WXML_DIR)/m_wxml_core.o \
+    $(WXML_DIR)/m_wxml_text.o
+
 .c.o:
 	$(CC) $(CFLAGS) $(INC) -c $*.c
 
 clean:
-	 /bin/rm -f *.o  *.d  *.mod *.log *_cpp.f90
+	/bin/rm -f *.o  *.d  *.mod *.log *_cpp.f90
+	/bin/rm -f $(WXML_DIR)/*.o
 
