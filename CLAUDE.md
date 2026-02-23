@@ -32,7 +32,15 @@ Executables produced in `src/`:
 
 ### Enabling libxc
 
-In `make.inc`, uncomment and set the libxc library/include paths, and ensure the preprocessor flags include `-DLIBXC_VERSION=<version>`. The libxc interface uses ISO C bindings (no Fortran wrapper required). Run `make clean` in `src/` before rebuilding after changing libxc settings.
+In `make.inc`, uncomment the three libxc lines and edit the paths:
+
+```makefile
+LIBS += -L/usr/local/libxc/lib -lxc
+FFLAGS += -I/usr/local/libxc/include
+FCCPPFLAGS += -D__METAPSP_WITH_LIBXC
+```
+
+The `-D__METAPSP_WITH_LIBXC` flag gates the libxc code at compile time; without it the build succeeds but any run requesting `iexc < 0` will abort at input validation with a clear error message. The libxc interface uses ISO C bindings (no Fortran wrapper required). Run `make clean` in `src/` before rebuilding after changing libxc settings.
 
 ## Running the Code
 
@@ -78,7 +86,7 @@ The codebase is Fortran 95/2003. Files fall into three categories:
 
 **Exchange-correlation**:
 - `r2scanmod.F90` / `excr2scan01_m.f90` — internal R2SCAN01 meta-GGA (`.F90` = Fortran with C preprocessing)
-- `exc_libxc.f90` — libxc interface via ISO C bindings
+- `exc_libxc.F90` — libxc interface (full implementation under `#ifdef __METAPSP_WITH_LIBXC`, stub otherwise)
 - `exchdl.f90`, `excpzca.f90`, `excwig.f90`, `exc_off_pbe.f` — LDA/GGA functionals
 
 **Numerical utilities**: `globalmath_loc.F90` (special functions, Bessel, linear solvers), `sbf*.f90` (spline basis functions), `polysmooth.f90`, `gauss_smooth.f90`, `optimize.f90`, `dpnint.f90`, `vpinteg.f90`.

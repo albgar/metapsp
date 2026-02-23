@@ -17,6 +17,8 @@
 ! along with this program.  If not, see <http://www.gnu.org/licenses/>.
 !
 
+#ifdef __METAPSP_WITH_LIBXC
+
 subroutine exc_libxc_m(iexc, al, rho, tau, vxc, vtau, exc, rr, mmax)
 !
 ! Interface to the libxc library using direct C bindings (iso_c_binding).
@@ -297,3 +299,27 @@ subroutine exc_libxc_m(iexc, al, rho, tau, vxc, vtau, exc, rr, mmax)
  deallocate(g, dg_dr, tmp2)
 
 end subroutine exc_libxc_m
+
+#else
+
+subroutine exc_libxc_m(iexc, al, rho, tau, vxc, vtau, exc, rr, mmax)
+!
+!  Stub: libxc support was not compiled in.  Aborts with an error message.
+!
+ implicit none
+
+ integer, parameter :: dp = kind(1.0d0)
+
+ integer, intent(in)  :: mmax, iexc
+ real(dp), intent(in) :: al
+ real(dp), intent(in) :: rho(mmax), tau(mmax), rr(mmax)
+ real(dp), intent(out) :: vxc(mmax), vtau(mmax), exc(mmax)
+
+ write(6,'(a,i8,a)') 'exc_libxc_stub: ERROR iexc = ', iexc, ' requires libxc'
+ write(6,'(a)') 'The present oncvpsp executable was built without libxc.'
+ write(6,'(a)') 'Program will stop.'
+
+ stop
+end subroutine exc_libxc_m
+
+#endif

@@ -20,36 +20,28 @@ FLINKER     = $(F90)
 
 #FFLAGS     = -O3 -ffast-math -funroll-loops
 
-FFLAGS     = -O3 -ffast-math -funroll-loops  -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
+#FFLAGS     = -O3 -ffast-math -funroll-loops  -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
 
-#FFLAGS  = -ffpe-trap=invalid,zero,overflow -g -static
+FFLAGS  = -ffpe-trap=invalid,zero,overflow -g -static -fcheck=all 
 
 CFLAGS     = -O3		
 
 ##### Edit the following LAPACK and BLAS library paths for your system ####
 
-LIBS = -L/usr/local/lapack/lib -llapack -lrefblas
+#LIBS = -L/usr/local/lapack/lib -llapack -lrefblas
+LIBS = $(LAPACK_LIBS)
 
 ##### Edit the following for to use libxc if available #####
-##### Perhaps for a future release of metapsp #####
 
-#OBJS_LIBXC =	exc_libxc_stub.o
-
-# oncvpsp is compatible with libxc
-# To build oncvpsp with libxc, uncomment the e following lines and edit
-# the paths to point to your libxc library and include directories
+# To build with libxc, uncomment all lines below and edit paths:
 # make clean in src before rebuilding after changing this
 
-#LIBS += -L/usr/local/libxc/lib -lxcf90 -lxc
+#LIBS += -L/usr/local/libxc/lib -lxc
 #FFLAGS += -I/usr/local/libxc/include
-
-#LIBS += -L/home/drh/abinit/fallbacks/exports/lib -lxcf90 -lxc
-#FFLAGS += -I/home/drh/abinit/fallbacks/exports/include
-
-#OBJS_LIBXC =	functionals.o exc_libxc.o
+#FCCPPFLAGS += -D__METAPSP_WITH_LIBXC
 
 
-LIBS += -L/usr/local/libxml/lib -lxmlf90
-FFLAGS += -I/usr/local/libxml/include
+LIBS += -L$(XMLF90_ROOT)/lib -lxmlf90
+FFLAGS += -I$(XMLF90_ROOT)/include
 
 
