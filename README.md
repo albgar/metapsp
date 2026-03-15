@@ -32,7 +32,8 @@ version 4.6 (or later) is required (see [release_notes.md](doc/release_notes.md)
 for a workaround if this is not available).
 
 To compile, edit the `make.inc` file in this directory appropriately for your
-libraries, compiler, and optimization flags. You should add flags for the Libxc library linking, e.g.:
+libraries, compiler, and optimization flags. 
+You should add flags for the Libxc library linking, e.g.:
 
 ```
 LIBXC_ROOT = /Users/username/CODES/LIBXC/libxc
@@ -43,7 +44,8 @@ FCCPPFLAGS += -I$(LIBXC_ROOT)/include
 CPPFLAGS += -I$(LIBXC_ROOT)/include
 ```
 
-and for PSML format output you need the XMLF90 library as well for xml file format
+and for PSML format output you can use the internal patch in the src/wxml directory, 
+or install your own XMLF90 library for xml file format reading/writing:
 
 ```
 XMLF90_ROOT = /Users/username/CODES/XMLF90/1.6.3/
