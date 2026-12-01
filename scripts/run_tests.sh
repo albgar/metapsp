@@ -27,7 +27,9 @@ for mode in nonrel scalarrel; do
     name=$(basename "$ref" _m.out)
     out=$rundir/${name}_m.out
     cp "$TESTDIR/data/$name.dat" "$rundir/"
-    (cd "$rundir" && "$EXE" < $name.dat > ${name}_m.out 2>&1)
+    # stderr kept apart: gfortran may print notes there at STOP (e.g. about
+    # IEEE_DENORMAL on x86) that are not part of the output being checked
+    (cd "$rundir" && "$EXE" < $name.dat > ${name}_m.out 2> ${name}_m.err)
     status=$?
 
     msg=""
@@ -47,6 +49,7 @@ for mode in nonrel scalarrel; do
     else
       printf "FAIL  %-9s %-12s%s\n" $mode $name "$msg"
       grep ERROR "$out" | head -3
+      head -20 "$rundir/${name}_m.err"
       nfail=$((nfail+1))
     fi
   done
