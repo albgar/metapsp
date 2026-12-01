@@ -163,6 +163,9 @@ subroutine exc_libxc_m(iexc, al, rho, tau, vxc, vtau, exc, rr, mmax)
  allocate(dpr(mmax), dppr(mmax), dlap(mmax))
  allocate(zk(mmax), vrho_arr(mmax), vsigma_arr(mmax), vtau_arr(mmax), vlapl_arr(mmax))
  allocate(g(mmax), dg_dr(mmax), tmp2(mmax))
+! Libxc does not write vlapl for meta-GGAs without XC_FLAGS_NEEDS_LAPLACIAN,
+! and vlapl_arr enters vxc below, so it must start at zero.
+ vlapl_arr(:) = 0.0d0
 
 ! convert from code convention rho = 4*pi*rho_phys to physical density
 ! tau convention is identical: tau = 4*pi*tau_phys = 4*pi*(1/2)*sum|grad phi_i|^2
