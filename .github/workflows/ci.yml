@@ -1,0 +1,64 @@
+name: Build and test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: gfortran, ${{ matrix.libxc && 'with' || 'without' }} libxc
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        libxc: [true, false]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compiler and libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gfortran liblapack-dev libblas-dev libxc-dev libxml2-utils
+
+      # The tracked make.inc holds developer-specific paths: replace it here.
+      - name: Write make.inc for CI
+        run: |
+          cat > make.inc <<'EOF'
+          F77        = gfortran
+          F90        = gfortran
+          FLINKER    = $(F90)
+          CC         = gcc
+          CPP        = cpp -E -C
+          FCCPP      = cpp -E -C
+          CPPFLAGS   = -P -std=c99 -DHAVE_FC_ISO_C_BINDING=1
+          FCCPPFLAGS = -P -std=c99 -DHAVE_FC_ISO_C_BINDING=1
+          FFLAGS     = -O3 -ffast-math -funroll-loops -g -Wall -Wextra -Wno-unused -Wsurprising -fbacktrace -ffree-line-length-0 -fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -finit-real=snan
+          CFLAGS     = -O3
+          LIBS       = -llapack -lblas
+          EOF
+          if [ "${{ matrix.libxc }}" = "true" ]; then
+            echo "LIBXC_ROOT = /usr" >> make.inc
+          fi
+          cat make.inc
+
+      - name: Build
+        run: make -C src all
+
+      - name: Reference tests
+        run: sh scripts/run_tests.sh
+
+      - name: PSML output tests for libxc functionals
+        if: matrix.libxc
+        run: sh scripts/run_psml_libxc.sh
+
+      - name: Upload test outputs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-outputs-${{ matrix.libxc && 'libxc' || 'nolibxc' }}
+          path: tests/run/
