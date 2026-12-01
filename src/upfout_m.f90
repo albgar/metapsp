@@ -309,7 +309,7 @@
      write(6,'(t8,a)') &
 &        'functional="PBE"'
 
-   else if(iexc==5) then ! TODO : add libxc code for R2SCAN01
+   else if(iexc==5 .or. iexc==-642645 .or. iexc==-645642) then ! TODO : add libxc code for R2SCAN01
      write(6,'(t8,a)') &
 &        'functional="R2SCAN01"'
 
