@@ -58,3 +58,20 @@ implicit none
  return
 end subroutine exc_libxc_m
 
+
+subroutine libxc_info(libxc_id, libxc_name, libxc_type)
+!
+!  dummy substitute for libxc functional info (PSML output) when built
+!  without libxc
+!
+ implicit none
+
+ integer, intent(in)           :: libxc_id
+ character(len=*), intent(out) :: libxc_name, libxc_type
+
+ if (.false.) write(6,*) libxc_id
+ libxc_name = 'unknown (built without libxc)'
+ libxc_type = 'unknown'
+
+ return
+end subroutine libxc_info

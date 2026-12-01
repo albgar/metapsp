@@ -300,3 +300,113 @@ subroutine exc_libxc_m(iexc, al, rho, tau, vxc, vtau, exc, rr, mmax)
  deallocate(g, dg_dr, tmp2)
 
 end subroutine exc_libxc_m
+
+subroutine libxc_info(libxc_id, libxc_name, libxc_type)
+!
+! Return the libxc descriptive name and the kind of functional (as a PSML
+! "type" string: exchange, correlation, exchange-correlation or kinetic)
+! for libxc functional number libxc_id. Used for PSML output.
+!
+ use iso_c_binding
+ implicit none
+
+ integer, intent(in)           :: libxc_id
+ character(len=*), intent(out) :: libxc_name, libxc_type
+
+! libxc integer constants (from xc.h)
+ integer(c_int), parameter :: XC_UNPOLARIZED          = 1
+ integer(c_int), parameter :: XC_EXCHANGE             = 0
+ integer(c_int), parameter :: XC_CORRELATION          = 1
+ integer(c_int), parameter :: XC_EXCHANGE_CORRELATION = 2
+ integer(c_int), parameter :: XC_KINETIC              = 3
+
+ interface
+
+   function xc_func_alloc() bind(c, name='xc_func_alloc') result(p)
+     import :: c_ptr
+     type(c_ptr) :: p
+   end function xc_func_alloc
+
+   subroutine xc_func_free(p) bind(c, name='xc_func_free')
+     import :: c_ptr
+     type(c_ptr), value :: p
+   end subroutine xc_func_free
+
+   function xc_func_init(p, functional, nspin) &
+&      bind(c, name='xc_func_init') result(ierr)
+     import :: c_ptr, c_int
+     type(c_ptr),    value :: p
+     integer(c_int), value :: functional, nspin
+     integer(c_int)        :: ierr
+   end function xc_func_init
+
+   subroutine xc_func_end(p) bind(c, name='xc_func_end')
+     import :: c_ptr
+     type(c_ptr), value :: p
+   end subroutine xc_func_end
+
+   function xc_func_get_info(p) &
+&      bind(c, name='xc_func_get_info') result(info)
+     import :: c_ptr
+     type(c_ptr), value :: p
+     type(c_ptr)        :: info
+   end function xc_func_get_info
+
+   function xc_func_info_get_kind(info) &
+&      bind(c, name='xc_func_info_get_kind') result(kind)
+     import :: c_ptr, c_int
+     type(c_ptr), value :: info
+     integer(c_int)     :: kind
+   end function xc_func_info_get_kind
+
+   function xc_func_info_get_name(info) &
+&      bind(c, name='xc_func_info_get_name') result(cptr)
+     import :: c_ptr
+     type(c_ptr), value :: info
+     type(c_ptr)        :: cptr
+   end function xc_func_info_get_name
+
+ end interface
+
+ integer :: ii
+ integer(c_int) :: rc_init
+ type(c_ptr) :: func_ptr, info_ptr, name_cptr
+ character(kind=c_char, len=1), pointer :: cname(:)
+
+ libxc_name = 'unknown'
+ libxc_type = 'unknown'
+
+ func_ptr = xc_func_alloc()
+ rc_init  = xc_func_init(func_ptr, int(libxc_id, c_int), XC_UNPOLARIZED)
+ if (rc_init /= 0) then
+   write(6,'(a,i6,a,i4)') &
+&    '  libxc_info: xc_func_init failed for id ', libxc_id, ', rc=', rc_init
+   call xc_func_free(func_ptr)
+   return
+ end if
+
+ info_ptr = xc_func_get_info(func_ptr)
+
+ name_cptr = xc_func_info_get_name(info_ptr)
+ call c_f_pointer(name_cptr, cname, [len(libxc_name)])
+ libxc_name = ' '
+ do ii = 1, len(libxc_name)
+   if (cname(ii) == c_null_char) exit
+   libxc_name(ii:ii) = cname(ii)
+ end do
+
+ select case (xc_func_info_get_kind(info_ptr))
+ case (XC_EXCHANGE)
+   libxc_type = 'exchange'
+ case (XC_CORRELATION)
+   libxc_type = 'correlation'
+ case (XC_EXCHANGE_CORRELATION)
+   libxc_type = 'exchange-correlation'
+ case (XC_KINETIC)
+   libxc_type = 'kinetic'
+ end select
+
+ call xc_func_end(func_ptr)
+ call xc_func_free(func_ptr)
+
+end subroutine libxc_info

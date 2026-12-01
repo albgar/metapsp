@@ -1106,7 +1106,7 @@ subroutine cdata_section_from_file(xf,filename)
       
       integer :: libxc_id(2)
 
-!     external :: libxc_info
+      external :: libxc_info
 
       call xml_NewElement(xf,"exchange-correlation")
 
@@ -1166,6 +1166,7 @@ subroutine cdata_section_from_file(xf,filename)
          else
             x_code = -iexc/1000
             c_code = -iexc - 1000*x_code
+! NOTE: the x and c are not obliged to be in this order...
             nfuncs = 2 
             libxc_id = (/ x_code, c_code /)
          endif
@@ -1195,7 +1196,7 @@ subroutine cdata_section_from_file(xf,filename)
         call my_add_attribute(xf,"number-of-functionals",str(nfuncs))
         do i = 1, nfuncs
            call xml_NewElement(xf,"functional")
-!          call libxc_info(libxc_id(i),libxc_string,libxc_type)
+           call libxc_info(libxc_id(i),libxc_string,libxc_type)
            call my_add_attribute(xf,"name",trim(libxc_string))
            call my_add_attribute(xf,"type",trim(libxc_type))
            call my_add_attribute(xf,"id",str(libxc_id(i)))
