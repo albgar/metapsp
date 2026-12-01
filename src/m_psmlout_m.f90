@@ -691,7 +691,41 @@ end subroutine add_data
        character(len=*), intent(in)  :: name
        character(len=*), intent(in)  :: value
 
-       call xml_AddAttribute(xf,name,trim(value))
+!      Escape the XML special characters (e.g. the '&' in libxc functional
+!      names such as "Perdew, Burke & Ernzerhof"), which wxml does not do.
+!      wxml silently truncates attribute values to MAXLEN characters, so stop
+!      before an entity would be cut in half.
+       integer, parameter    :: MAXLEN = 100
+       character(len=MAXLEN) :: escaped
+       character(len=6)      :: rep
+       integer :: i, n, lr
+
+       escaped = ' '
+       n = 0
+       do i = 1, len_trim(value)
+          select case (value(i:i))
+          case ('&')
+             rep = '&amp;'
+             lr = 5
+          case ('<')
+             rep = '&lt;'
+             lr = 4
+          case ('>')
+             rep = '&gt;'
+             lr = 4
+          case ('"')
+             rep = '&quot;'
+             lr = 6
+          case default
+             rep = value(i:i)
+             lr = 1
+          end select
+          if (n + lr > MAXLEN) exit
+          escaped(n+1:n+lr) = rep(1:lr)
+          n = n + lr
+       enddo
+
+       call xml_AddAttribute(xf,name,escaped(1:n))
      end subroutine my_add_attribute
 
     subroutine get_unit(lun)
