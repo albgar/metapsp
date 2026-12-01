@@ -188,9 +188,12 @@
 
  else
 
-! revised search strategy for classical turning point 
+! revised search strategy for classical turning point
 ! to deal with mgga iissues at large r
    mch=0
+! if cfm is never negative there is no classical turning point: imch=mmax
+! leaves mch=0 (ierr=-1 below) instead of using an uninitialized imch
+   imch=mmax
 !  do ii=1,mmax
    do ii=1,mmax-1
 !    if(rr(ii)<50.0d0*rr(1)) cycle
