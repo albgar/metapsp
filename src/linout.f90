@@ -130,6 +130,8 @@
    ixc_abinit=2
  else if(iexc==4) then
    ixc_abinit=11
+ else if(iexc==5) then
+   ixc_abinit=-642645
  else if(iexc<0) then
    ixc_abinit=iexc
  end if
