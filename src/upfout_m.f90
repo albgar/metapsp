@@ -313,29 +313,33 @@
      write(6,'(t8,a)') &
 &        'functional="R2SCAN01"'
 
-   else if(iexc==-109134) then
+   else if(iexc==-109134 .or. iexc==-134109) then
      write(6,'(t8,a)') &
 &        'functional="PW91"'
 
-   else if(iexc==-116133) then
+   else if(iexc==-116133 .or. iexc==-133116) then
      write(6,'(t8,a)') &
 &        'functional="PBESOL"'
 
-   else if(iexc==-102130) then
+   else if(iexc==-102130 .or. iexc==-130102) then
      write(6,'(t8,a)') &
 &        'functional="REVPBE"'
 
-   else if(iexc==-106132) then
+   else if(iexc==-106132 .or. iexc==-132106) then
      write(6,'(t8,a)') &
 &        'functional="BP"'
 
-   else if(iexc==-106131) then
+   else if(iexc==-106131 .or. iexc==-131106) then
      write(6,'(t8,a)') &
 &        'functional="BLYP"'
 
-   else if(iexc==-118130) then
+   else if(iexc==-118130 .or. iexc==-130118) then
      write(6,'(t8,a)') &
 &        'functional="WC"'
+
+   else if(iexc==-707708 .or. iexc==-708707) then
+     write(6,'(t8,a)') &
+&        'functional="TASK"'
 
    else
      write(6,'(t8,a)') &
